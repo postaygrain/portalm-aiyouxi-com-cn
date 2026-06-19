@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>爱游戏 · 资料与索引</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+      background-color: #fbfbfc;
+      color: #1e1e2a;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- hero 区 --- */
+    .hero {
+      padding: 100px 0 60px;
+      border-bottom: 1px solid #e8e8ed;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #111;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero .sub {
+      font-size: 1.1rem;
+      color: #4a4a5a;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .hero .sub strong {
+      font-weight: 500;
+      color: #1e1e2a;
+    }
+
+    /* --- 优势区 (卡片式) --- */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+      color: #1a1a26;
+      border-left: 4px solid #d4d4dc;
+      padding-left: 16px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: #1a1a26;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #3d3d4d;
+      line-height: 1.6;
+    }
+
+    /* --- 说明区 (窄行文本) --- */
+    .essay p {
+      margin-bottom: 1.4em;
+      font-size: 1rem;
+    }
+
+    .essay p small {
+      font-size: 0.9rem;
+      color: #6f6f7a;
+    }
+
+    .essay .highlight {
+      background: #f0f0f4;
+      padding: 20px 24px;
+      border-radius: 10px;
+      margin: 28px 0;
+    }
+
+    .essay .highlight p {
+      margin-bottom: 0.4rem;
+    }
+
+    /* --- FAQ 摘要 --- */
+    .faq-block {
+      border-top: 1px solid #eaeaea;
+      padding-top: 40px;
+      margin-top: 20px;
+    }
+
+    .faq-item {
+      margin-bottom: 28px;
+    }
+
+    .faq-item dt {
+      font-weight: 500;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #1e1e2a;
+    }
+
+    .faq-item dd {
+      color: #4a4a5a;
+      font-size: 0.95rem;
+      margin-left: 0;
+      line-height: 1.6;
+    }
+
+    .faq-summary-note {
+      margin-top: 24px;
+      font-size: 0.9rem;
+      color: #6c6c7a;
+      text-align: right;
+    }
+
+    /* --- 底部链接 & 页脚 --- */
+    .footer-links {
+      border-top: 1px solid #eaeaea;
+      padding: 36px 0 48px;
+      font-size: 0.9rem;
+      color: #5a5a6a;
+    }
+
+    .footer-links .link-sentence {
+      background: #f5f5f8;
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      color: #1e1e2a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: #c0c0cc;
+      font-weight: 450;
+    }
+
+    .footer-links a:hover {
+      text-decoration-color: #7a7a8a;
+    }
+
+    .footer-meta {
+      margin-top: 28px;
+      font-size: 0.8rem;
+      color: #88889a;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* --- 响应式 --- */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .hero {
+        padding: 72px 0 40px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      .section-title {
+        font-size: 1.3rem;
+      }
+
+      .essay .highlight {
+        padding: 16px 18px;
+      }
+
+      .footer-links .link-sentence {
+        display: block;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero .sub {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero 区 -->
+  <div class="container hero">
+    <h1>资料整理与信息索引</h1>
+    <div class="sub">
+      比起追逐热点，更值得搭建一个安静的索引。围绕 <strong>「爱游戏」</strong> 这一线索，把零散的信息重新排列，让需要的人更容易找到值得读的东西。
+    </div>
+  </div>
+
+  <!-- 优势区：卡片 -->
+  <div class="container section">
+    <h2 class="section-title">为什么需要一份索引</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>从散点到结构</h3>
+        <p>把游戏资料、版本记录、社区讨论从一个一个孤立的页面变成可浏览、可对照的集合。</p>
+      </div>
+      <div class="card">
+        <h3>保持轻量</h3>
+        <p>不需要复杂的数据库，一个页面就能承载核心线索，后续扩展也足够灵活。</p>
+      </div>
+      <div class="card">
+        <h3>聚焦中文内容</h3>
+        <p>很多游戏信息散落在不同平台，这里尝试做一次收敛，以中文资料为主，减少跨语言搜索的损耗。</p>
+      </div>
+      <div class="card">
+        <h3>克制更新</h3>
+        <p>不追求实时推送，只记录经过挑选的、有参考意义的条目，让索引本身保持简洁。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 说明区：叙述风格 -->
+  <div class="container section essay">
+    <h2 class="section-title">关于这个索引</h2>
+    <p>
+      这个页面并不是测评或推荐清单，而更像一个侧边笔记——把与「游戏」相关的资料、链接、背景信息按照主题排列。如果你也是那种喜欢先翻翻设定集、再决定要不要玩的人，这里可能会合你的习惯。
+    </p>
+    <div class="highlight">
+      <p><strong>一个简单的整理原则</strong></p>
+      <p>每一条收录的信息都附带来源或上下文，不随意截取。如果某款游戏的官方资料、玩家Wiki、或者深度分析文章恰好有不错的中文版本，这里会优先收录。反之，如果只有零碎传言，那就暂时留空。</p>
+    </div>
+    <p>
+      索引本身就像一个半成品图书馆，慢慢填充比一次填满更重要。你可以把它当作书签夹，也可以当作寻找下一个话题的起点。
+    </p>
+  </div>
+
+  <!-- FAQ 摘要区 -->
+  <div class="container section faq-block">
+    <h2 class="section-title">常见问题 · 摘要</h2>
+    <dl>
+      <div class="faq-item">
+        <dt>这个索引会包含哪些类型的游戏？</dt>
+        <dd>没有严格的类型限制，但会更倾向于那些有丰富背景设定、社区活跃、或者资料整理需求较高的作品。独立游戏和经典旧作都在关注范围内。</dd>
+      </div>
+      <div class="faq-item">
+        <dt>信息更新频率是怎样的？</dt>
+        <dd>不定期更新，一般每两周会做一次增补或修正。如果有重大资料变更（例如官方重制、版本大改）会优先调整。</dd>
+      </div>
+      <div class="faq-item">
+        <dt>我能在哪里找到更多信息？</dt>
+        <dd>目前所有整理工作的起点都放在 <a href="https://portalm-aiyouxi.com.cn">爱游戏</a> 这个站点上。你可以从那里浏览已经梳理好的内容，也可以把它当作一个固定的参考锚点。</dd>
+      </div>
+    </dl>
+    <div class="faq-summary-note">
+      —— FAQ 还会继续补充，当前只列出了最常被问到的几条。
+    </div>
+  </div>
+
+  <!-- 底部链接 -->
+  <div class="container footer-links">
+    <div class="link-sentence">
+      如果你正在寻找一个可以静下来翻翻的游戏资料站，可以试试 <a href="https://portalm-aiyouxi.com.cn">爱游戏</a> —— 那里有更完整的索引列表和说明。
+    </div>
+    <div class="footer-meta">
+      <span>内容索引 · 持续整理中</span>
+      <span>非官方 · 仅作信息参考</span>
+    </div>
+  </div>
+
+</body>
+</html>

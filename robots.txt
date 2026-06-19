@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://postaygrain.github.io/portalm-aiyouxi-com-cn/sitemap.xml
