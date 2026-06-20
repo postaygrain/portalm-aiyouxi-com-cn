@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>简明指南 · 1xbet 访问与场景介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f9fc;
+            color: #1e2d3d;
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        .wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.5rem 0 3rem 0;
+        }
+
+        /* 顶部导航 — 轻量留白 */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0.75rem 0 1.5rem 0;
+            border-bottom: 1px solid rgba(0, 150, 136, 0.15);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-icon {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(145deg, #00897b, #26a69a);
+            border-radius: 8px 2px 8px 2px;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+            color: #1e3d3a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-size: 0.95rem;
+            color: #2f4b5c;
+        }
+
+        .nav-links span {
+            cursor: default;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border 0.2s;
+        }
+
+        .nav-links span:hover {
+            border-bottom-color: #26a69a;
+        }
+
+        @media (max-width: 540px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.6rem;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* hero 区 — 蓝绿网格卡片氛围 */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2.5rem 0 2rem 0;
+        }
+
+        .hero-headline {
+            max-width: 780px;
+        }
+
+        .hero-headline h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            line-height: 1.25;
+            color: #0b3b3a;
+        }
+
+        .hero-headline h1 i {
+            font-style: normal;
+            background: linear-gradient(135deg, #00695c, #2bbbad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            max-width: 700px;
+            color: #2b4a4f;
+            margin-top: 0.5rem;
+        }
+
+        .hero-desc a {
+            color: #00695c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1.5px solid rgba(0, 150, 136, 0.3);
+            transition: border 0.2s;
+        }
+
+        .hero-desc a:hover {
+            border-bottom-color: #00695c;
+        }
+
+        /* 三场景网格卡片 */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin: 2.2rem 0 2.8rem 0;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.4rem;
+            box-shadow: 0 6px 16px rgba(0, 128, 128, 0.06), 0 2px 4px rgba(0, 80, 80, 0.02);
+            border: 1px solid rgba(0, 150, 136, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 24px rgba(0, 128, 128, 0.08);
+        }
+
+        .scene-card .emoji-badge {
+            display: inline-block;
+            background: #e0f2f1;
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .scene-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #17423d;
+        }
+
+        .scene-card p {
+            color: #37545b;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 780px) {
+            .scene-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .hero-headline h1 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* 常见说明 / FAQ 摘要 — 网格卡片风格延续 */
+        .faq-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.4rem 2rem;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(2px);
+            padding: 1.8rem 1.8rem 2rem 1.8rem;
+            border-radius: 28px;
+            margin: 2rem 0 2.2rem 0;
+            border: 1px solid rgba(0, 150, 136, 0.15);
+            box-shadow: 0 2px 12px rgba(0, 80, 80, 0.03);
+        }
+
+        .faq-item {
+            padding: 0.2rem 0;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #004d40;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .faq-item p {
+            color: #2f4f55;
+            font-size: 0.92rem;
+            margin: 0;
+        }
+
+        .faq-item a {
+            color: #00695c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #80cbc4;
+        }
+
+        .faq-item a:hover {
+            border-bottom-style: solid;
+        }
+
+        @media (max-width: 640px) {
+            .faq-summary {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+                padding: 1.5rem 1.2rem;
+            }
+        }
+
+        /* 额外小提醒 / 脚注 */
+        .note-bar {
+            background: #e0f2f1;
+            padding: 1rem 1.4rem;
+            border-radius: 48px;
+            font-size: 0.9rem;
+            color: #1b4e4a;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .note-bar span {
+            background: #26a69a;
+            color: white;
+            border-radius: 30px;
+            padding: 0.1rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-line {
+            border-top: 1px solid rgba(0, 128, 128, 0.08);
+            margin-top: 2.8rem;
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: #3a6269;
+        }
+
+        .footer-line a {
+            color: #00695c;
+            text-decoration: none;
+        }
+
+        /* 响应式小修 */
+        @media (max-width: 480px) {
+            .hero-headline h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <div class="logo-area">
+            <span class="logo-icon"></span>
+            <span class="logo-text">1xbet·指南</span>
+        </div>
+        <div class="nav-links">
+            <span>简明介绍</span>
+            <span>场景</span>
+            <span>常见说明</span>
+        </div>
+    </nav>
+
+    <!-- hero + 核心介绍 -->
+    <div class="hero">
+        <div class="hero-headline">
+            <h1>从零开始的 <i>1xbet</i> 访问<br>与使用简明指南</h1>
+            <div class="hero-desc">
+                无论你是第一次听说还是想换个角度了解，<a href="https://portal--1xbet.com">1xbet</a> 都是值得花几分钟熟悉的服务平台。下面我们从日常场景出发，整理了几条实用提醒，帮你更顺畅地使用。
+            </div>
+        </div>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scene-grid">
+        <div class="scene-card">
+            <div class="emoji-badge">📱</div>
+            <h3>移动端快速接入</h3>
+            <p>手机浏览器直接访问 <a href="https://portal--1xbet.com" style="color:#00695c;text-decoration:underline;text-underline-offset:3px;">1xbet</a> 即可进入主界面。建议保持系统自动更新，同时留意网络环境是否稳定。如果页面加载慢，可尝试切换网络或使用默认浏览器。</p>
+        </div>
+        <div class="scene-card">
+            <div class="emoji-badge">🖥️</div>
+            <h3>桌面端浏览习惯</h3>
+            <p>在电脑上使用 <a href="https://portal--1xbet.com" style="color:#00695c;text-decoration:underline;text-underline-offset:3px;">1xbet</a> 时，推荐开启浏览器自动翻译（如需要），并定期清理缓存。遇到验证码或安全提示，按正常流程操作即可。</p>
+        </div>
+        <div class="scene-card">
+            <div class="emoji-badge">🛡️</div>
+            <h3>日常安全提醒</h3>
+            <p>始终通过官方渠道访问 <a href="https://portal--1xbet.com" style="color:#00695c;text-decoration:underline;text-underline-offset:3px;">1xbet</a>，不保存密码在公共设备上。如收到可疑链接，先核对域名。保持设备防火墙和杀毒软件开启，多一分注意少一分麻烦。</p>
+        </div>
+    </div>
+
+    <!-- 常见说明 / FAQ 摘要 -->
+    <div class="faq-summary">
+        <div class="faq-item">
+            <strong>🔍 访问时提示“不安全”怎么办？</strong>
+            <p>检查网址是否完全匹配 <a href="https://portal--1xbet.com">1xbet</a> 官方域名，部分公共 Wi-Fi 可能触发浏览器警告。可尝试切换至移动数据或家庭网络，并确认系统时间准确。</p>
+        </div>
+        <div class="faq-item">
+            <strong>🌐 语言与地区设置</strong>
+            <p>进入 <a href="https://portal--1xbet.com">1xbet</a> 后，通常在页面底部或侧边栏找到语言切换选项。选择中文（简体）即可。部分功能受当地法规约束，建议先了解所在地区的相关规定。</p>
+        </div>
+        <div class="faq-item">
+            <strong>📩 收不到验证邮件？</strong>
+            <p>先检查垃圾邮件箱，并将 <a href="https://portal--1xbet.com">1xbet</a> 域名加入白名单。如果问题持续，可尝试更换邮箱或联系客服渠道（通过平台内帮助中心）。不要重复发送请求，避免触发频率限制。</p>
+        </div>
+        <div class="faq-item">
+            <strong>📌 页面布局异常或按钮错位</strong>
+            <p>一般由浏览器插件或缓存引起。尝试无痕模式访问 <a href="https://portal--1xbet.com">1xbet</a>，或清除近 24 小时缓存。如果仍无法解决，检查浏览器版本是否过旧，更新至最新稳定版。</p>
+        </div>
+    </div>
+
+    <!-- 额外小提醒（轻量导航式提醒） -->
+    <div class="note-bar">
+        <span>提示</span>
+        日常使用 <a href="https://portal--1xbet.com" style="color:#004d40;font-weight:500;text-decoration:underline;text-underline-offset:3px;">1xbet</a> 时，建议收藏官方地址，避免通过搜索广告进入仿冒页面。如遇连接中断，稍等片刻再刷新。
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-line">
+        <span>简单、透明的使用指南 · 无诱导内容</span>
+        <span><a href="https://portal--1xbet.com">1xbet</a>  ·  非官方镜像</span>
+    </div>
+</div>
+</body>
+</html>
