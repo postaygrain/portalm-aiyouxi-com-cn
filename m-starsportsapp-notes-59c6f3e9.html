@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星空体育 · 站点介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f3f7;
+            color: #1e293b;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        /* 深色头图 —— 故事开篇 */
+        .hero {
+            background: linear-gradient(145deg, #0b121c 0%, #172032 60%, #1e2a3a 100%);
+            color: #e9edf2;
+            padding: 4rem 2rem 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56, 120, 200, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 0.6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #b6c9e0;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            font-weight: 350;
+        }
+
+        /* 浅色正文区 + 卡片模块 */
+        .content-wrap {
+            max-width: 1120px;
+            margin: -2rem auto 2rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .intro-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2.5rem 2.8rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2.8rem;
+        }
+
+        .intro-card p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .intro-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-link {
+            color: #1b5e9e;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1.5px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .highlight-link:hover {
+            border-bottom-color: #1b5e9e;
+            color: #0b3b66;
+        }
+
+        /* 特点列表 — 干净、温和 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0 1.5rem 0;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            padding: 1.6rem 1.8rem;
+            border-radius: 20px;
+            border-left: 4px solid #1b5e9e;
+            transition: background 0.2s;
+        }
+
+        .feature-item:hover {
+            background: #f0f5fe;
+        }
+
+        .feature-item h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #0f2a44;
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        /* 温和结尾 */
+        .closing-note {
+            background: #f2f6fb;
+            border-radius: 24px;
+            padding: 2.2rem 2.5rem;
+            margin-top: 2rem;
+            border: 1px solid #dce6f0;
+            text-align: center;
+        }
+
+        .closing-note p {
+            font-size: 1rem;
+            color: #1e3a5f;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .closing-note .small-remark {
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            color: #5b6f89;
+        }
+
+        /* FAQ 摘要 — 折叠感 */
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+        }
+
+        .faq-summary h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 1.2rem;
+            color: #162b42;
+            border-left: 5px solid #1b5e9e;
+            padding-left: 1rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #dde3ed;
+        }
+
+        .faq-item:last-child {
+            border-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            color: #16344f;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-answer {
+            color: #415670;
+            font-size: 0.95rem;
+            padding-left: 0.5rem;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 680px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero .sub {
+                font-size: 1rem;
+            }
+            .intro-card {
+                padding: 1.8rem 1.2rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .closing-note, .faq-summary {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 1.2rem 4rem 1.2rem;
+            }
+            .content-wrap {
+                padding: 0 1rem;
+            }
+            .feature-item {
+                padding: 1.2rem 1.2rem;
+            }
+        }
+
+        /* 小装饰 — 分割感 */
+        .muted-divider {
+            width: 60px;
+            height: 3px;
+            background: #cbd8e8;
+            margin: 0.8rem 0 1.2rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图：故事开篇短句 -->
+    <header class="hero">
+        <h1>星空体育</h1>
+        <div class="sub">一份关于站点由来与初衷的简要整理</div>
+    </header>
+
+    <main class="content-wrap">
+
+        <!-- 开场 & 承接段落 -->
+        <section class="intro-card">
+            <p>
+                当人们谈起运动与日常的联结，总会先想到那片宽广而可靠的数字空间。 
+                <strong>星空体育</strong> 正是为这样的联结而生——它不追求喧哗的标签，而是用清晰的方式将赛事信息、运动内容和社区交流整合在同一视野中。
+                从基础功能到内容组织，都围绕「让运动信息更易得」这一想法展开。
+            </p>
+            <p>
+                这个站点并非一日建成的概念，而是经过反复调整与测试后形成的实用型平台。无论你是在寻找赛事预告、查阅运动知识，还是希望了解不同项目的参与方式，这里都提供了一条相对直接的路。
+                我们始终认为，一个体育平台的核心不是花哨的承诺，而是稳定、真实的信息流和让人安心的使用体验。
+            </p>
+            <div class="muted-divider"></div>
+            <p>
+                如果你想更具体地了解它的模样，可以直接浏览 <a href="https://m-starsportsapp.com" class="highlight-link">星空体育</a>，
+                那里展示了当前的主要内容和功能布局。页面设计偏向克制，信息层级经过梳理，适合静下心来慢慢查看。
+            </p>
+        </section>
+
+        <!-- 特点列表 —— 故事叙述中的具体细节 -->
+        <section style="margin-bottom: 1rem;">
+            <h2 style="font-weight: 500; font-size: 1.7rem; color: #152b40; margin-bottom: 0.2rem;">常见特点梳理</h2>
+            <p style="color: #476481; margin-bottom: 0.8rem;">以下是从站点结构与使用中归纳的几个侧面：</p>
+        </section>
+
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h3>信息分类</h3>
+                <p>不同运动项目、赛事阶段及资讯被归入明确的板块，减少信息过载，查找时能更快定位。</p>
+            </div>
+            <div class="feature-item">
+                <h3>内容更新</h3>
+                <p>站点保持一定频率的内容补充，涵盖赛事变动、规则说明及参与渠道，不做无根据的预测。</p>
+            </div>
+            <div class="feature-item">
+                <h3>界面适配</h3>
+                <p>针对手机与桌面均做了相应排版优化，阅读与导航体验较为统一，不依赖复杂动效。</p>
+            </div>
+            <div class="feature-item">
+                <h3>交流区</h3>
+                <p>设有基础的讨论空间，用户可以围绕运动话题交换看法，氛围以理性分享为主。</p>
+            </div>
+        </div>
+
+        <!-- 温和的场景提示段落 -->
+        <div class="intro-card" style="margin-top: 0.2rem;">
+            <p>
+                对多数人来说，运动信息平台的价值在于「可依赖」和「可理解」。 
+                <strong>星空体育</strong> 在内容组织上尽量避开夸张的标题与冗余的推介，把注意力放回运动本身。
+                如果你对某类赛事或运动项目感兴趣，站内的索引和归档能帮你节省不少四处拼凑信息的时间。
+            </p>
+            <p>
+                当然，任何平台都无法覆盖所有细节，但这个站点在运动基础信息方面做到了相对均衡。
+                它也保留了一个简明的 FAQ 区域（下方有部分摘要），方便新用户快速了解一些常见疑问。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要 —— 真实、克制 -->
+        <section class="faq-summary">
+            <h2>一些常见疑问 · 摘要</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">Q: 星空体育主要提供哪类运动信息？</div>
+                <div class="faq-answer">涵盖足球、篮球、网球、田径等主流项目，同时包含部分小众运动的入门资料。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 是否需要注册才能浏览内容？</div>
+                <div class="faq-answer">大部分内容无需注册即可阅读；部分互动功能（如评论、收藏）建议注册后使用。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 内容来源是否可靠？</div>
+                <div class="faq-answer">站点内资讯摘选自公开赛事数据与运动机构发布，并标注引用来源（如有）。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 移动端访问是否方便？</div>
+                <div class="faq-answer">页面已针对移动设备布局调整，可直接通过浏览器访问 <a href="https://m-starsportsapp.com" class="highlight-link">星空体育</a> 查看。</div>
+            </div>
+            <p style="font-size:0.9rem; color:#5b718a; margin-top: 1rem;">* 更完整的常见问题列表可至站点内相应页面查阅。</p>
+        </section>
+
+        <!-- 温和结尾 -->
+        <div class="closing-note">
+            <p>
+                我们相信，一个真诚的体育信息站点应当如同一位沉稳的朋友：不喧哗，但始终在场。
+                <strong>星空体育</strong> 正尝试朝这个方向持续打磨。如果你恰好对运动世界抱有好奇，或许这里是一个不错的坐标。
+            </p>
+            <div class="small-remark">
+                —— 整理于 2025 · 站点介绍页
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 极简页脚，不作为主体内容，仅占位 -->
+    <footer style="text-align:center; padding: 2.5rem 1rem 2rem; color:#7b8fa8; font-size:0.85rem; border-top:1px solid #dfe7f0; background:#f7fafd;">
+        <span>星空体育 · 以运动为纽带</span>
+    </footer>
+
+</body>
+</html>
